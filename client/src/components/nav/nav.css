@@ -1,0 +1,219 @@
+/* --- المتغيرات العامة (تأكدي من وجودها في ملفك) --- */
+:root {
+    --bg-variant-color: rgba(30, 30, 30, 0.85); /* مثال للخلفية */
+    --primary-color: #FFD24D; /* لونك المفضل */
+    --bg-color: #1e1e1e;
+    --color-white: #ffffff;
+    --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* --- الشاشات الكبيرة (الكمبيوتر) --- */
+nav {
+    background-color: var(--bg-variant-color);
+    backdrop-filter: blur(15px);
+    width: max-content;
+    display: flex;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4rem; /* جعل الانحناء دائرياً بالكامل */
+    box-shadow: var(--box-shadow);
+    gap: 0.5rem;
+    align-items: center;
+    position: fixed;
+    z-index: 1000;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* تنسيق الروابط والأزرار بشكل موحد */
+nav a, nav button {
+    color: var(--color-white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.1rem;
+    border-radius: 3rem;
+    transition: all 0.4s ease-in-out;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* تأثير الانسيابية للنص (الاسم) */
+nav a span, nav button span {
+    display: inline-block;
+    opacity: 0;
+    max-width: 0;
+    transform: translateX(-10px); /* يبدأ بإزاحة لليسار */
+    transition: 
+        opacity 0.4s ease, 
+        max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+        transform 0.4s ease;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+/* تأثير التحويم (Hover) والصفحة النشطة (Active) */
+nav a:hover, nav a.active, nav button:hover {
+    background-color: var(--primary-color);
+   
+}
+
+/* إظهار النص بانسيابية عند التحويم */
+nav a:hover span, 
+nav a.active span, 
+nav button:hover span {
+    opacity: 1;
+    max-width: 150px; /* يتوسع بانسيابية */
+    transform: translateX(0); /* يعود لمكانه */
+    margin-left: 10px;
+    
+}
+
+.nav-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0; /* منع انكماش الأيقونة */
+    transition: color 0.4s ease;
+}
+
+/* تأكيد لون الأيقونة في الحالة النشطة */
+nav a.active .nav-icon {
+    color: var(--primary-color);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* --- الشاشات الصغيرة (الجوال والتابلت) --- */
+@media screen and (max-width: 1024px) {
+    nav {
+        left: auto;
+        right: 2rem;
+        bottom: 2rem;
+        transform: none;
+        width: 60px;
+        height: 60px;
+        padding: 0;
+        border-radius: 50%;
+        overflow: hidden;
+        justify-content: center;
+    }
+
+    nav.nav-active {
+        width: 180px;
+        height: auto;
+        border-radius: 1.5rem;
+        padding: 1rem 0;
+        overflow: visible;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        color: white;
+        height: 60px;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    nav a, nav button {
+        width: 90%;
+        margin: 0 auto;
+        justify-content: flex-start;
+        padding: 12px 15px;
+        max-width: none; /* إلغاء قيود الكمبيوتر */
+    }
+    
+    /* في الجوال النص يظهر دائماً عند فتح القائمة */
+    nav a span, nav button span {
+        opacity: 1;
+        max-width: none;
+        transform: none;
+        margin-left: 10px;
+    }
+}
+.nav-hidden {
+  opacity: 0 !important; /* التلاشي */
+  transform: var(--transition) !important; /* الضمور (يصغر حجمه لـ 80%) */
+  pointer-events: none !important; /* منع الضغط على الروابط */
+  filter: blur(10px); /* إضافة غبش بسيط لزيادة جمالية الاختفاء */
+}
+/* تنسيق العنصر (الرابط/الزر) */
+.ms-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-white) !important; /* الاسم باهت جداً في البداية */
+  text-decoration: none;
+  transition: all 0.3s ease;
+  padding: 10px 15px;
+}
+
+/* الأيقونة في حالتها الطبيعية */
+.nav-icon {
+  color: white; /* الأيقونة واضحة */
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+/* السحر هنا: عندما يقترب الماوس من الرابط بالكامل أو الأيقونة */
+.ms-nav-item:hover {
+  color: #d9b38c !important; /* الاسم يصبح أصفر ذهبي */
+  transform: translateX(5px); /* حركة بسيطة تعطي إحساساً بالتفاعل */
+}
+
+.ms-nav-item:hover .nav-icon {
+  color: var(--primary-color)!important; /* الأيقونة تصبح صفراء أيضاً */
+  transform: scale(1.2); /* الأيقونة تكبر قليلاً */
+}
+
+/* إذا أردتِ أن يكون النص مخفياً تماماً ويظهر فقط عند الهوفر، استخدمي هذا السطر: */
+.ms-nav-item span {
+  opacity: 0; /* مخفي */
+  transition: opacity 0.3s ease;
+}
+
+.ms-nav-item:hover span {
+  opacity: 1; /* يظهر عند الهوفر */
+}
+/* عندما يكون الرابط نشطاً (في نفس الصفحة الحالية) */
+.ms-nav-item.active {
+  color: var(--primary-color)!important; /* اللون الأصفر الذهبي */
+  opacity: 1 !important; /* التأكد من وضوح الاسم */
+}
+
+/* ظهور الاسم تلقائياً إذا كان الرابط نشطاً حتى بدون هوفر */
+.ms-nav-item.active span {
+  opacity: 1 !important;
+  font-weight: 700; /* جعل الخط أعرض قليلاً للتمييز */
+}
+
+/* تمييز الأيقونة في الصفحة النشطة */
+.ms-nav-item.active .nav-icon {
+  color: var(--primary-color)!important;
+  transform: scale(1.1);
+}

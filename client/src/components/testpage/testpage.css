@@ -1,0 +1,196 @@
+/* الألوان الأساسية والمتغيرات (يفضل أن تكون في ملف variables.css أو :root) */
+:root {
+  --primary-color: #6a4b3d; /* لون أساسي دافئ للزر */
+  --bg-color: #3b2f2f; /* لون خلفية داكن للزر */
+  --text-color: #1a202c; /* لون نص داكن */
+  --color-white: #ffffff;
+  --color-light: #f8f8f8;
+}
+
+.test-page-wrapper {
+  /* الخلفية السينمائية مع طبقة تعتيم */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* تأثير Parallax */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px; /* لتوفير مساحة حول الحاوية الرئيسية */
+}
+
+.test-hero-container {
+  /* تأثير الزجاج (Glassmorphism) */
+  background-color: rgba(255, 255, 255, 0.258); 
+  backdrop-filter: blur(12px); /* درجة ضبابية أعلى لمظهر فخم */
+  border-radius: 50px; /* زوايا دائرية أكثر */
+  padding: 80px 50px; /* مساحات داخلية أكبر */
+  width: 95%; /* نسبة عرض أكبر */
+  max-width: 1100px; /* الحد الأقصى للعرض */
+  min-height: 70vh; /* ارتفاع أدنى */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.25); /* ظل عميق */
+  border: 1px solid rgba(255, 255, 255, 0.4); /* حدود ناعمة */
+  transition: all 0.5s ease;
+}
+
+.test-hero-container:hover {
+  transform: translateY(-5px); /* حركة خفيفة عند التفاعل */
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.3);
+}
+
+.mini-nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 70px; /* مسافة أكبر */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08); /* خط فاصل خفيف */
+  padding-bottom: 25px;
+}
+
+.nav-links span {
+  margin: 0 25px; /* مسافة أكبر بين الروابط */
+  cursor: pointer;
+  font-weight: 600;
+  color: #555; /* لون نص أغمق */
+  transition: color 0.3s ease;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.nav-links span:hover {
+  color: var(--primary-color);
+  text-shadow: 0 0 5px rgba(106, 75, 61, 0.3); /* ظل نص خفيف */
+  
+}
+
+.test-hero-content {
+  text-align: center;
+  max-width: 800px; /* عرض أوسع للمحتوى */
+}
+
+.image-main-placeholder {
+  width: 320px; /* حجم أكبر للصورة */
+  height: 320px;
+  border-radius: 50px; /* زوايا مستديرة (يمكنك جعلها دائرية 50% إذا أردتِ) */
+  margin: 0 auto 50px; /* مسافة سفلية أكبر */
+  background-size: contain; /* عرض الصورة بالكامل دون قص */
+  background-repeat: no-repeat;
+  background-position: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15); /* ظل الصورة */
+  border: 10px solid var(--color-white); /* إطار أبيض سميك */
+  transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.image-main-placeholder:hover {
+  transform: scale(1.03) rotate(-2deg); /* حركة تفاعلية أكثر ديناميكية */
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.25);
+}
+
+.hero-title {
+  font-size: 3.8rem; /* عنوان أكبر وأكثر تأثيراً */
+  font-weight: 900;
+  margin-bottom: 30px;
+  color: var(--text-color);
+  line-height: 1.15;
+  letter-spacing: -2px; /* تقارب الحروف للعناوين الكبيرة */
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.hero-description {
+  color: #faf3f3;
+  font-size: 1.2rem; /* نص أوضح للقراءة */
+  line-height: 1.9;
+  margin-bottom: 50px; /* مسافة سفلية أكبر */
+  max-width: 600px;
+}
+
+.start-test-btn {
+  background-color: var(--bg-color);
+  color: var(--color-white);
+  padding: 20px 80px; /* حجم أكبر للزر */
+  border-radius: 60px; /* زر دائري أكثر */
+  border: none;
+  font-size: 1.25rem; /* حجم خط أكبر للزر */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1); /* حركة زر احترافية */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.start-test-btn:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-7px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  color: var(--text-color);
+}
+
+/* التنسيقات المتجاوبة (Responsive) */
+@media (max-width: 1024px) {
+  .test-hero-container {
+    padding: 60px 30px;
+    margin: 20px;
+  }
+  .hero-title {
+    font-size: 3rem;
+    letter-spacing: -1px;
+  }
+  .image-main-placeholder {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .test-hero-container {
+    padding: 40px 20px;
+    margin: 10px;
+    border-radius: 30px;
+  }
+  .mini-nav {
+    flex-direction: column;
+    margin-bottom: 40px;
+  }
+  .nav-links span {
+    margin: 10px;
+  }
+  .hero-title {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+  }
+  .hero-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+  .image-main-placeholder {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 30px;
+  }
+  .start-test-btn {
+    padding: 15px 50px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+  }
+  .image-main-placeholder {
+    width: 150px;
+    height: 150px;
+  }
+  .start-test-btn {
+    padding: 12px 40px;
+    font-size: 1rem;
+  }
+}

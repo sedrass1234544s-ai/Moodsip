@@ -1,0 +1,190 @@
+.mood-test-section {
+  padding: 80px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+ 
+}
+
+/* تنسيق الزر العلوي في المنتصف */
+.test-header {
+  margin-bottom: -30px; /* تداخل بسيط مع الحاوية السفلية */
+  z-index: 10;
+}
+
+.test-badge {
+  background-color: var(--bg-color);
+  color: var(--color-white);
+  padding: 15px 40px;
+  border-radius: 50px;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.test-badge:hover {
+  transform: scale(1.05);
+  background-color: var(--primary-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  
+
+}
+
+/* الحاوية الرمادية الكبيرة */
+.test-container {
+  background-color: #d9d9d9ac;
+  width: 90%;
+  max-width: 1200px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 60px;
+  gap: 40px;
+}
+
+.test-content {
+  flex: 1.2;
+  text-align: left;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #333;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.main-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1a202c;
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+.description {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* منطقة الصورة */
+.test-image {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+}
+
+.image-placeholder {
+  width: 350px;
+  height: 350px;
+  background-color: #fff; /* خلفية بيضاء للصورة كما في الفريم */
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.image-placeholder img {
+  width: 100%;
+  height: auto;
+ 
+  border-radius: 40px;
+
+}
+
+/* استجابة الموبايل */
+@media (max-width: 992px) {
+  .test-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 30px;
+  }
+  
+  .test-content {
+    order: 2;
+  }
+  
+  .test-image {
+    order: 1;
+    margin-bottom: 20px;
+  }
+  
+  .main-title {
+    font-size: 2rem;
+  }
+  
+  .test-content {
+    text-align: center;
+  }
+}
+/* منطقة الصورة المحدثة */
+.test-image {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+  perspective: 1000px; /* لإعطاء بعد ثلاثي الأبعاد */
+}
+
+.image-placeholder {
+  width: 400px; /* تكبير بسيط */
+  height: 400px;
+  background: linear-gradient(145deg, #ffffff, #e6e6e6); /* تدرج لوني ناعم للإطار */
+  border-radius: 50px; /* زوايا دائرية أكثر حداثة */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px; /* مساحة بين الصورة والإطار */
+  
+  /* ظل احترافي يعطي إيحاء بالعمق */
+  box-shadow: 
+    20px 20px 60px #bebebe, 
+    -20px -20px 60px #ffffff,
+    0 0 25px rgba(var(--primary-rgb), 0.2); /* توهج خفيف بلون مشروعك الأساسي */
+  
+  transition: all 0.5s ease;
+  animation: floatImage 4s ease-in-out infinite; /* حركة عائمة */
+}
+
+.image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* لضمان ملء الصورة للمكان بشكل جميل */
+  border-radius: 40px;
+  filter: saturate(1.1) contrast(1.05); /* تحسين ألوان الصورة برمجياً */
+  transition: transform 0.5s ease;
+}
+
+/* حركة عائمة احترافية */
+@keyframes floatImage {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* تأثير عند تمرير الفأرة على الصورة */
+.image-placeholder:hover {
+  transform: rotateY(-10px) rotateX(5deg) scale(1.02);
+  box-shadow: 0 30px 50px rgba(0,0,0,0.15);
+}
+
+.image-placeholder:hover img {
+  transform: scale(1.05); /* زووم خفيف للصورة عند الهوفر */
+}
+
+/* إضافة لمسة فنية خلف الصورة (اختياري) */
+.test-image::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: var(--primary-color);
+  filter: blur(80px);
+  opacity: 0.15;
+  z-index: -1;
+  border-radius: 50%;
+}

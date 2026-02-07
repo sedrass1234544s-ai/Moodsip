@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    list-style: none;
+    scroll-behavior: smooth;
+}
+:root{
+
+    --color-white: #fff;
+    --color-light:rgba(255,255,255,0.6);
+    --transition: all 0.4s ease;
+    --text-color: #333;
+    --accent-color:  #d9b38c;
+    --bg-variant-color: rgba(30, 30, 30, 0.85); /* مثال للخلفية */
+    --primary-color:  #d9b38c;/* لونك المفضل */
+    --bg-color: #1e1e1e;
+    --color-white: #ffffff;
+    --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    
+}
+body{
+    overflow-x: hidden;
+    font-family: "Poppins", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--color-white);
+    line-height: 1.7;
+    background-image: url(../src/assests/images/background.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+.container{
+    max-width:80%;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+h1, h2, h3, h4, h5, h6{
+    font-weight: 500;
+    color: var(--color-white);
+}
+h1{
+    font-size: 2rem;
+}
+section{
+    padding-top: 5rem;
+}
+.text-light{
+    color: var(--color-light);
+}
+a{
+    color: var(--primary-color);
+    transition: var(--transition);
+   
+}
+
+.btn{
+   width: max-content;
+   padding: 0.75rem 1.25rem;
+   cursor: pointer;
+   display: inline-block;
+   border-radius: 0.4rem;
+    border: 1px solid var(--primary-color);
+    transition: var(--transition);
+}
+button:hover{
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border-color:transparent ;
+}
+.btn-primary{
+    background-color: var(--primary-color);
+    color: var(--color-white);
+    transition: var(--transition);
+}
+.btn-primary:hover{
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.btn:hover{
+    transform: scale(1.05);
+}
+
+img{
+    max-width: 100%;
+    display: block;
+    object-fit: cover;
+}
+/* media for tablet */
+@media(max-width: 1024px){
+    .container{
+        max-width: 85%;
+        padding: 0 1rem;
+    }
+    section{
+        padding-top: 6rem;
+    }
+    h1{
+        font-size: 2.5rem;
+    }
+}
+/* media for mobail */
+@media(max-width: 600px){
+    .container{
+        max-width: 90%;
+    }
+    .home{
+        padding-top: 5rem;
+    }
+    h1{
+        font-size: 2rem;
+    }
+    .home-container{
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+     .home_image {
+    margin-bottom: 2rem;
+
+  }
+
+  .btns {
+    justify-content: center;
+  }
+}
+.home-container{
+  display: flex;   /* ← هذا السطر مفقود */
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80vh;
+  gap: 50px;
+}
+.home-content{
+    flex:1;
+    text-align: left;
+}
+.home-image{
+    flex:1;
+    display: flex;
+    justify-content: center;
+     mask-image: radial-gradient(circle, black 60%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle, black 60%, transparent 100%);
+    width: 400px;
+    margin-top: 100px;
+}
+.home-image img{
+    width:80%;
+    max-width:4000px;
+    border-radius: 1rem;
+}
+
+
+
+/* CURSOR-TRAIL */
+.cursor-trail {
+  position: fixed;
+  pointer-events: none;
+  font-size: 22px;
+  opacity: 0.85;
+  z-index: 9999;
+  transition: transform 0.08s linear;
+}
+
+/* END CURSOR-TRAIL */

@@ -1,0 +1,146 @@
+.results-page-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mood-status-section {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 80px;
+  width: 90%;
+  max-width: 1000px;
+  background: #ebebeb95;
+  border-radius: 20px 20px 10px 10px;
+  padding: 60px;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.status-header h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+
+}
+.status-desc{
+  color: var(--color-white);
+}
+P{
+  color: var(--color-white);
+}
+.highlight-red {
+  color: #ff4d4d;
+}
+.highlight-blue {
+  color: #4d94ff;
+}
+.highlight-yellow {
+  color: #ffd24d;
+}
+
+.mood-emoji-large {
+  font-size: 5rem;
+}
+
+.recommendation-card {
+  width: 90%;
+  max-width: 1000px;
+  background: #ebebeb99;
+  padding: 50px;
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  position: relative;
+  margin-top: 60px;
+  border-radius: 40px;
+  margin-bottom: 40px;
+}
+
+.placeholder-icon-large {
+  width: 280px;
+  height: 320px;
+  background: #cccccc;
+  border-radius: 30px;
+  /* أضيفي هذه الأسطر لضمان الثبات التام */
+  object-fit: cover;
+  display: block;
+  overflow: hidden;
+}
+
+.action-pill-btn {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-color);
+  color: white;
+  border: none;
+  padding: 15px 80px;
+  border-radius: 30px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.section-divider {
+  margin: 100px 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.understand-feelings {
+  width: 90%;
+  max-width: 1000px;
+  padding: 40px;
+}
+.feelings-grid {
+  display: flex;
+  gap: 40px;
+  margin-top: 30px;
+}
+.feeling-item {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 20px;
+  border-radius: 20px;
+}
+
+@media (max-width: 850px) {
+  .recommendation-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .mood-status-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+}
+
+.cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* ضروري لكي لا يعيق الماوس عن الضغط على الأزرار */
+  z-index: 9999;
+  font-size: 24px;
+  transition: transform 0.1s ease-out; /* يجعل الحركة ناعمة */
+  will-change: transform;
+}
+.add-profile-btn {
+  margin-top:200px;
+  background-color: var(--bg-color);
+  color: var(--color-white);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.add-profile-btn:hover {
+  background-color: var(--primary-color);
+}
